@@ -1,16 +1,12 @@
 {
   "name": "Nirmit AI",
   "short_name": "Nirmit AI",
-  "description": "Autonomous AI, Robotics & Practical Intelligence",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#F8F5EB",
+  "theme_color": "#092F31",
   "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ],
-  "theme_color": "#FAF7F2",
-  "background_color": "#FAF7F2",
-  "display": "standalone"
+    {"src": "/assets/brand/app-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/brand/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
 }
