@@ -21,9 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://nirmitai.com/assets/brand/social.jpg">
   <link rel="preload" href="assets/brand/manrope-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/site.css">
-  <script defer src="assets/routes.js"></script>
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script defer src="assets/routes.js?v=3"></script>
+  <script defer src="assets/site.js?v=3"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Nirmit AI","url":"https://nirmitai.com/","logo":"https://nirmitai.com/assets/brand/app-512.png","foundingDate":"2025","sameAs":["https://github.com/nirmitaidotcom"],"founder":[{"@type":"Person","name":"Sumit Yadav"},{"@type":"Person","name":"Nripendra K. Gangwar"}]}
   </script>
@@ -34,15 +34,18 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
   </svg>
-  <header class="wrap">
-    <nav aria-label="Main">
+  <header>
+    <nav class="wrap" aria-label="Main">
       <a class="home" href="#top"><img src="assets/brand/nirmit.svg" width="510" height="104" alt="Nirmit AI home"></a>
-      <div class="links">
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="sections" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+      </button>
+      <div class="links" id="sections">
         <a href="#initiatives">Services</a>
-        <a href="#lab">Lab</a>
+        <a href="#lab">Robot lab</a>
         <a href="#team">Team</a>
       </div>
-      <a class="pill dark" href="#contact">Let’s talk <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="pill dark" href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
   <main id="main">
@@ -50,10 +53,10 @@
       <div class="intro">
         <div class="eyebrow">AI &amp; Robotics · Gurugram, India</div>
         <h1 id="headline">Built around<br>real work<span>.</span></h1>
-        <p>We build websites and web apps, teach teams to use AI and explore robotics in our lab.</p>
+        <p>We build websites and apps, help teams use AI in everyday work and develop robots in our lab.</p>
         <div class="actions">
-          <a class="pill orange" href="#contact">Discuss a project <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="text-link" href="#initiatives">Our services <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="pill orange" href="#initiatives">Our services <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="text-link" href="#lab">Try the robot <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg></a>
         </div>
       </div>
       <div class="stage" id="stage">
@@ -61,11 +64,24 @@
           <img src="assets/brand/body.webp" width="1160" height="1160" alt="" fetchpriority="high">
           <img class="arm" src="assets/brand/arm.webp" width="1160" height="1160" alt="">
           <svg viewBox="0 0 1000 1000">
-<g transform="translate(404,351) rotate(4.7)" fill="#97FFDF"><g id="gaze"><rect x="-92" y="-52" width="35" height="82" rx="17.5"/><rect x="57" y="-52" width="35" height="82" rx="17.5"/></g><path d="M-27 32Q0 61 27 32" fill="none" stroke="#97FFDF" stroke-width="11" stroke-linecap="round"/></g>          </svg>
+            <g transform="translate(404,351) rotate(4.7)" fill="#97FFDF">
+              <g id="gaze">
+                <g class="eyes">
+                  <rect x="-92" y="-52" width="35" height="82" rx="17.5"/>
+                  <rect x="57" y="-52" width="35" height="82" rx="17.5"/>
+                </g>
+              </g>
+              <path class="smile" d="M-27 32Q0 61 27 32" fill="none" stroke="#97FFDF" stroke-width="11" stroke-linecap="round"/>
+            </g>
+            <g class="signal" fill="none" stroke="var(--ember)" stroke-width="8" stroke-linecap="round">
+              <path d="M883 324q42 7 57 55"/><path d="M890 292q61 11 81 76"/>
+            </g>
+          </svg>
         </div>
-        <button class="wave" type="button" hidden>
+        <button class="wave" type="button" hidden aria-label="Wave hello">
+          <span class="badge">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 13-3-5a1.5 1.5 0 0 1 2.6-1.5L10 12 5.6 4.8a1.5 1.5 0 1 1 2.6-1.5l4.5 7.2-3-5a1.5 1.5 0 1 1 2.6-1.5l4.5 7.4-.2-3a1.5 1.5 0 0 1 3-.3l.9 6a7 7 0 0 1-12.4 5L3 13a1.4 1.4 0 0 1 2-2l2 2ZM17 2q4 0 5 4M2 18q1 3 4 4"/></svg>
-          <span>Wave hello</span>
+          <span class="wave-label">Wave hello</span></span>
         </button>
         <span class="sr" role="status" id="greeting"></span>
       </div>
@@ -80,7 +96,7 @@
             <svg class="sketch" viewBox="0 0 92 76" aria-hidden="true"><rect x="6" y="9" width="72" height="51" rx="7"/><path d="M6 23h72M15 16h1m6 0h1m6 0h1M17 33h20m-20 9h13"/><rect x="50" y="30" width="32" height="41" rx="6" fill="#B7EBD4"/><path d="M62 64h8"/><circle cx="66" cy="47" r="7" fill="#FF693A"/></svg>
             <h3>Websites &amp; web apps</h3>
             <p>Give customers a place to book, buy or get in touch. We also build tools your team can use to track orders and manage requests.</p>
-            <details><summary>See an order tracker example</summary>
+            <details><summary>See how an order tracker works</summary>
               <p>A customer sends an order. Instead of copying the details between chats and spreadsheets, your team opens one page to assign the order, update its status and see what’s due today.</p>
               <a href="mailto:sumit@nirmitai.com?subject=Website%20or%20web%20app">Talk about a web project ↗</a>
             </details>
@@ -89,7 +105,7 @@
             <svg class="sketch" viewBox="0 0 92 76" aria-hidden="true"><path d="M47 8H15a8 8 0 0 0-8 8v28a8 8 0 0 0 8 8h5v13l16-13h10M18 22h19M18 31h10"/><rect x="40" y="21" rx="8" width="44" height="49" fill="#B7EBD4"/><path d="m51 39 6 6 14-14M52 56h19"/><circle cx="79" cy="15" r="8" fill="#FF693A"/></svg>
             <h3>AI for everyday tasks</h3>
             <p>Bring a task you do every week. We’ll show you how to use AI for a first draft, spot mistakes and decide what needs a human check.</p>
-            <details><summary>See a meeting notes example</summary>
+            <details><summary>Turn meeting notes into an email</summary>
               <p>Start with sample meeting notes. Ask AI to list each task, owner and deadline. Check the list against the notes, flag any missing dates and turn the verified list into a follow-up email.</p>
               <a href="mailto:nripendra@nirmitai.com?subject=Practical%20AI%20guidance">Ask about AI guidance ↗</a>
             </details>
@@ -100,19 +116,14 @@
 
     <section id="lab" class="lab" aria-labelledby="lab-title">
       <div class="wrap space split">
-        <div>
+        <div class="lab-heading">
           <div class="eyebrow">Nirmit AI Lab</div>
-          <h2 id="lab-title">In development</h2>
-          <h3>Personal assistance robot</h3>
-          <p>How can a robot follow a spoken request and move around a room? We’re working on a physical assistant for everyday tasks.</p>
-          <h3>Autonomous trading agent</h3>
-          <p>We’re researching how software can read market data, assess risk and follow a trading strategy. This is an experimental project.</p>
-          <a class="text-link" href="mailto:nripendra@nirmitai.com?subject=Lab%20collaboration">Discuss research <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h2 id="lab-title">Inside the lab</h2>
         </div>
         <div id="demo" hidden>
           <h3>Guide the robot</h3>
-          <p>Choose a stop. Watch the robot find a short route around the chip in this simulation.</p>
-          <svg class="board" viewBox="0 0 440 320" role="img" aria-label="A circuit board with a robot, three stops and a chip blocking the centre.">
+          <p>Pick a stop on the board or below. Block the top lane to see the robot take a detour.</p>
+          <svg class="board" viewBox="0 0 440 320" role="img" aria-label="A circuit board with a robot, four stops and a chip blocking the centre.">
             <defs>
               <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.1" fill="#629789"/></pattern>
               <g id="circuit" stroke="#5c9787" stroke-width="1.7" fill="none">
@@ -126,26 +137,51 @@
             <use href="#circuit" transform="rotate(180 220 160)"/><use href="#circuit" transform="translate(0 320) scale(1 -1)"/>
             <rect x="141" y="110" width="158" height="100" rx="12" stroke="#86b2a4" stroke-width="3" fill="#092f31"/>
             <image href="assets/favicon.svg" x="182" y="122" width="76" height="76"/>
+            <rect x="52" y="44" width="336" height="232" rx="8" fill="none" stroke="#add9cb" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="4 7"/>
+            <polyline id="planned" fill="none" stroke="#ffb58f" stroke-dasharray="4 9" stroke-linecap="round" stroke-width="4"/>
             <polyline id="path" fill="none" stroke="#ff8756" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
-            <use href="#stop" x="52" y="44"/><use href="#stop" x="388" y="44"/><use href="#stop" x="388" y="276"/>
-            <g font-size="17" fill="#f8f5eb" font-weight="700" stroke="#154743" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+            <g id="barrier" visibility="hidden" transform="translate(241 44)">
+              <rect x="-10" y="-31" width="20" height="62" rx="6" fill="#ff693a" stroke="#092f31" stroke-width="3"/>
+              <path d="M-9-10 9-22M-9 6 9-6M-9 22 9 10" stroke="#092f31" stroke-width="6"/>
+            </g>
+            <use href="#stop" x="52" y="276"/><use href="#stop" x="52" y="44"/><use href="#stop" x="388" y="44"/><use href="#stop" x="388" y="276"/>
+            <g font-size="20" fill="#f8f5eb" font-weight="700" stroke="#154743" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
               <text x="102" y="100">Desk</text>
+              <text x="102" y="231">Base</text>
               <text x="338" y="100" text-anchor="end">Shelf</text>
               <text x="338" y="231" text-anchor="end">Charger</text>
             </g>
             <g id="rover" transform="translate(52 276)">
+              <circle class="arrival" r="28" fill="none" stroke="#b7ebd4" stroke-width="3"/>
               <rect x="-27" y="-10" width="54" height="20" rx="8" fill="#ff693a"/>
               <rect x="-22" y="-18" width="44" height="36" rx="13" fill="#f8f5eb"/>
               <rect x="-18" y="-14" width="36" height="25" rx="10" fill="#092f31"/>
               <path d="M-7-6v8M7-6v8" stroke="#97ffdf" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <!-- Large touch areas duplicate the keyboard-accessible buttons below. -->
+            <g class="targets" fill="transparent" aria-hidden="true">
+              <rect x="0" y="0" width="169" height="112" data-target="12"/>
+              <rect x="270" y="0" width="170" height="112" data-target="20"/>
+              <rect x="258" y="208" width="182" height="112" data-target="108"/>
+              <rect x="0" y="208" width="169" height="112" data-target="100"/>
             </g>
           </svg>
           <div class="stops" role="group" aria-label="Robot destination">
             <button type="button" data-stop="12">Desk</button>
             <button type="button" data-stop="20">Shelf</button>
             <button type="button" data-stop="108">Charger</button>
+            <button type="button" data-stop="100" aria-pressed="true">Base</button>
           </div>
-          <div id="travel" role="status">Ready to go</div>
+          <label class="block-lane"><input type="checkbox" id="block"><span aria-hidden="true"></span>Block top lane</label>
+          <div id="travel" role="status">At base · Choose a stop</div>
+        </div>
+        <div class="research">
+          <div class="eyebrow">In development</div>
+          <h3>Personal assistance robot</h3>
+          <p>How can a robot follow a spoken request and move around a room? We’re working on a physical assistant for everyday tasks.</p>
+          <h3>Autonomous trading agent</h3>
+          <p>We’re researching how software can read market data, assess risk and follow a trading strategy. This is an experimental project.</p>
+          <a class="text-link" href="mailto:nripendra@nirmitai.com?subject=Lab%20collaboration">Discuss research <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -182,9 +218,14 @@
         <h2>Tell us about your project.</h2>
         <p>What are you working on, and where do you need a hand?</p>
         <div class="actions">
-          <a class="pill orange" href="mailto:sumit@nirmitai.com">sumit@nirmitai.com <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="pill orange" id="email" href="mailto:sumit@nirmitai.com">sumit@nirmitai.com <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="text-link" type="button" id="copy" hidden>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+            <span>Copy email</span>
+          </button>
           <a class="text-link" href="tel:+919807036956">+91 98070 36956</a>
         </div>
+        <span class="sr" id="copy-result" role="status"></span>
       </div>
       <div class="bottom">
         <a class="home" href="#top"><img width="510" height="104" src="assets/brand/nirmit-light.svg" alt="Nirmit AI, back to top"></a>
