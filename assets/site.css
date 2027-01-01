@@ -57,6 +57,7 @@ nav,.bottom {justify-content:space-between;padding-block:.88rem;gap:1rem}
 .orange:hover {background:#ff895d}
 .hero {display:grid;grid-template-columns:49% 51%;align-items:center;padding-block:clamp(1.4rem,2.4vw,3rem) clamp(2.3rem,4vw,4.5rem)}
 .intro {padding-block:1.7rem;z-index:1}
+.intro .eyebrow {text-transform:none;letter-spacing:0;font-size:clamp(.875rem,1.18vw,1.1rem);text-wrap:balance}
 .intro p {max-width:39ch;font-size:clamp(1.1rem,1.48vw,1.36rem);color:var(--muted);letter-spacing:-.015em;text-wrap:pretty}
 .stage {position:relative;isolation:isolate}
 .robot {aspect-ratio:1;background:url(brand/traces.svg) center / contain no-repeat;position:relative;user-select:none;pointer-events:none}
@@ -148,15 +149,17 @@ details a {font-size:1rem;display:inline-block;padding:.95rem 0;font-weight:700}
   .block-lane input {position:static;opacity:1;width:1.5rem;height:1.5rem}
   .block-lane span {display:none}
 }
-.people article {display:flex;gap:clamp(1rem,2vw,2rem);align-items:flex-start}
+@media (min-width:821px) {
+  .people {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.people article {display:flex;gap:1rem;align-items:flex-start}
+@media (min-width:821px) and (max-width:1150px) {
+  .people article {flex-direction:column}
+}
 .avatar {flex:none;width:clamp(3rem,6vw,5.25rem);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;background:var(--mint);display:grid;place-items:center;font-weight:700}
-.avatar img {position:absolute;inset:0;object-fit:cover;height:100%}
 .people h3 {font-size:clamp(1.3rem,1.95vw,1.8rem)}
 .people p {font-size:1rem;margin:.38rem 0 .7rem;color:var(--muted)}
-.people a,.collaborators a {display:flex;align-items:center;min-height:44px;width:fit-content;font-size:1rem;overflow-wrap:anywhere;padding:.4rem 0}
-.credits {border-top:1px solid var(--line);padding-top:2rem;margin:2.6rem 0 1rem;font-size:1.1rem}
-.collaborators div {font-weight:700}
-.collaborators a {font-weight:400}
+.people a {display:flex;align-items:center;min-height:44px;width:fit-content;font-size:1rem;overflow-wrap:anywhere;padding:.4rem 0}
 footer h2 {margin-bottom:1rem}
 .bottom {border:0;border-top:1px solid #486865;font-size:.93rem;padding-block:2rem}
 .bottom .home {width:9.5rem}
@@ -197,7 +200,6 @@ footer h2 {margin-bottom:1rem}
   .hero .actions {gap:.8rem}
   .hero .actions a {font-size:.9rem}
   .hero .pill {padding-inline:.85rem}
-  .hero .eyebrow {font-size:.67rem}
   .badge {bottom:-5%}
   .hero {padding-block:3rem}
 }
