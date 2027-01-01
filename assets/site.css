@@ -41,7 +41,7 @@ nav,.links,.actions,.bottom {display:flex;align-items:center;flex-wrap:wrap}
 nav,.bottom {justify-content:space-between;padding-block:.88rem;gap:1rem}
 .home {width:clamp(9rem,13vw,12rem)}
 .links {gap:clamp(1.6rem,3.5vw,3.5rem)}
-.links a,.text-link,.pill,.badge,.stops button {display:inline-flex;justify-content:center;align-items:center;gap:.65rem;min-height:44px;font-size:1rem;font-weight:700;text-decoration:none}
+.links a,.text-link,.pill,.stops button {display:inline-flex;justify-content:center;align-items:center;gap:.65rem;min-height:44px;font-size:1rem;font-weight:700;text-decoration:none}
 .links a {position:relative;min-width:44px}
 .links a::after {content:"";position:absolute;inset:auto 0 0;height:3px;border-radius:4px;background:var(--ember);transform:scaleX(0)}
 .links a:is(:hover,[aria-current])::after {transform:scaleX(1)}
@@ -50,7 +50,7 @@ nav,.bottom {justify-content:space-between;padding-block:.88rem;gap:1rem}
 .home {display:flex;align-items:center;min-height:44px}
 .home img {width:100%}
 .actions {gap:1rem 1.85rem;margin-top:2rem}
-.pill,.badge,.stops button {border-radius:50px;padding:.9rem 1.45rem;line-height:1.4}
+.pill,.stops button {border-radius:50px;padding:.9rem 1.45rem;line-height:1.4}
 .dark {background:var(--ink);color:var(--paper);padding:.76rem 1.35rem}
 .dark:hover {background:#245453}
 .orange {background:var(--ember);color:var(--ink)}
@@ -59,29 +59,27 @@ nav,.bottom {justify-content:space-between;padding-block:.88rem;gap:1rem}
 .intro {padding-block:1.7rem;z-index:1}
 .intro .eyebrow {text-transform:none;letter-spacing:0;font-size:clamp(.875rem,1.18vw,1.1rem);text-wrap:balance}
 .intro p {max-width:39ch;font-size:clamp(1.1rem,1.48vw,1.36rem);color:var(--muted);letter-spacing:-.015em;text-wrap:pretty}
-.stage {position:relative;isolation:isolate}
-.robot {aspect-ratio:1;background:url(brand/traces.svg) center / contain no-repeat;position:relative;user-select:none;pointer-events:none}
-.robot>* {position:absolute;inset:0;width:100%;height:100%}
-.arm {transform-origin:76.904% 61.751%}
-/* The robot and its label form a single focusable control. */
-.wave {position:absolute;inset:0;background:transparent;border-radius:2rem;width:100%;height:100%}
-.badge {position:absolute;bottom:1%;right:4%;min-width:9.4rem;font-size:.9375rem;padding:.67rem 1.12rem;border:1px solid #a2b9af;background:#fffdf6;box-shadow:0 4px 12px #092f310b}
-.wave:is(:hover,:focus-visible) .badge,.greet .badge {background:var(--mint);border-color:var(--ink)}
-.wave .icon {width:1.45em;height:1.45em;stroke-width:1.6}
-.signal,.arrival {opacity:0}
-.eyes,.smile,.signal,.arrival {transform-box:fill-box;transform-origin:center}
+.stage {position:relative;min-width:0}
+#pet-doggu {position:relative;display:block;width:100%;aspect-ratio:960/880;background:transparent url(brand/traces.svg) center / contain no-repeat;user-select:none;border-radius:2rem}
+#pet-doggu:disabled {cursor:default}
+#pet-doggu img,#pet-doggu canvas {position:absolute;inset:0;width:100%;height:100%}
+.tricks {display:flex;position:relative;justify-content:center;gap:.48rem;margin-top:-.6rem}
+.tricks button {display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;border:1px solid #a2b9af;background:#fffdf6;border-radius:30px;padding:.52rem clamp(.55rem,1.25vw,1.25rem);font-size:clamp(.8rem,1.1vw,1rem);font-weight:700}
+.tricks button:first-child {background:var(--mint);border-color:transparent}
+.tricks button:is(:hover,.playing) {background:var(--ink);color:var(--paper)}
+.tricks .icon {fill:var(--ember);stroke:var(--ember)}
+.gauge-intro {display:flex;justify-content:space-between;align-items:end;gap:1.3rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.gauge-intro p {max-width:63ch;margin-top:.65rem}
+.lab .gauge-intro a {margin:0;font-size:1rem}
+#gauge-demo {display:block;background:var(--ink);border:none;width:100%;color-scheme:light}
+#metrology {border-bottom:1px solid #4b7570;padding-bottom:3rem;margin-bottom:3.6rem}
+.arrival {opacity:0;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}
-  .pill,.badge,.stops button,.icon,.menu path,.links a::after,.block-lane span::after {transition:background-color .18s,transform .22s ease}
-  .pill:hover,.wave:hover .badge {transform:translateY(-2px)}
-  .pill:active,.wave:active .badge,.stops button:active {transform:scale(.96)}
+  .pill,.stops button,.icon,.menu path,.links a::after,.block-lane span::after {transition:background-color .18s,transform .22s ease}
+  .pill:hover {transform:translateY(-2px)}
+  .pill:active,.stops button:active {transform:scale(.96)}
   .text-link:hover .icon,.orange:hover .icon {transform:translateY(2px)}
-  #gaze {transition:transform .15s ease-out}
-  .eyes {animation:blink 1.6s .35s ease-in-out}
-  .greet .arm {animation:wave 1.65s ease-in-out}
-  .greet .signal {animation:signal .68s .1s 2 ease-out}
-  .greet .eyes {animation:hello 1.5s ease-in-out}
-  .greet .smile {animation:smile 1.55s ease-out}
   .arrived .arrival {animation:arrival .55s ease-out}
   .menu[aria-expanded=true]+.links {animation:open .18s ease-out}
   details[open] p {animation:open .22s ease-out}
@@ -94,18 +92,6 @@ nav,.bottom {justify-content:space-between;padding-block:.88rem;gap:1rem}
   }
 }
 @keyframes open {from {opacity:0;transform:translateY(-6px)}}
-@keyframes wave {
-  0%,100% {transform:rotate(0)}
-  9% {transform:rotate(-3deg)}
-  23%,57% {transform:rotate(18deg)}
-  40%,72% {transform:rotate(-3deg)}
-  86% {transform:rotate(9deg)}
-  95% {transform:rotate(-1deg)}
-}
-@keyframes blink {0%,42%,55%,100% {transform:scaleY(1)} 49% {transform:scaleY(.09)}}
-@keyframes hello {0%,12%,28%,100% {transform:scaleY(1)} 20% {transform:scaleY(.08)} 60% {transform:scaleY(.76)}}
-@keyframes smile {25%,68% {transform:scale(1.22,1.1)}}
-@keyframes signal {0% {transform:translate(38px,-17px) scale(.6)} 45% {opacity:1} 100% {transform:translate(62px,-39px) scale(1.08)}}
 @keyframes arrival {from {opacity:1;transform:scale(.8)} to {opacity:0;transform:scale(1.55)}}
 .band {background:#e5eee5}
 .pair,.split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.1rem,2.5vw,2.5rem);align-items:start}
@@ -200,7 +186,6 @@ footer h2 {margin-bottom:1rem}
   .hero .actions {gap:.8rem}
   .hero .actions a {font-size:.9rem}
   .hero .pill {padding-inline:.85rem}
-  .badge {bottom:-5%}
   .hero {padding-block:3rem}
 }
 @media (max-width:680px) {
@@ -234,7 +219,6 @@ footer h2 {margin-bottom:1rem}
   .actions {gap:.75rem 1.2rem;margin-top:1.6rem}
   .eyebrow {font-size:.7rem;letter-spacing:.09em;gap:.58rem}
   .intro p {font-size:1.04rem}
-  .badge {bottom:-3%;right:1%;padding:.5rem .9rem;font-size:.875rem;min-width:8.4rem}
   .hero {padding:2rem 0 2.35rem}
   .service {padding:1.4rem}
   .sketch {width:4.3rem;margin-bottom:1.35rem}
@@ -264,3 +248,17 @@ footer h2 {margin-bottom:1rem}
   header {position:relative}
   html {scroll-padding-top:0}
 }
+
+@media (max-width:390px),(min-width:681px) and (max-width:790px){
+  .tricks {gap:.3rem}
+  .tricks button {font-size:.74rem;padding:.45rem .42rem}
+  .tricks .icon {display:none}
+}
+@media(max-width:680px){
+  .gauge-intro {gap:.6rem}
+  #metrology {padding-bottom:2rem;margin-bottom:2.2rem}
+}
+
+.dog-caption {margin-top:.73rem;color:var(--muted);text-align:center;font-size:.9rem}
+.lab .lab-caption {max-width:74ch;margin:-.55rem 0 2.35rem;padding-left:1rem;border-left:3px solid var(--ember);font-size:1.03rem;color:var(--mint)}
+.concept-note {display:block;font-size:.85rem;color:var(--mint);margin-top:.5rem}

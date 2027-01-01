@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical metrology &amp; Doggu | Nirmit AI</title>
+<style>
+@font-face{font-family:Manrope;font-weight:400;src:url(data:font/woff;base64,@@BODY@@)}
+@font-face{font-family:Manrope;font-weight:700;src:url(data:font/woff;base64,@@BOLD@@)}
+:root{--ink:#092f31;--paper:#f8f5eb;--orange:#ff693a;--mint:#b7ebd4;--muted:#456561;--line:#c6d2ca}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 16px/1.5 Manrope,Arial,sans-serif}
+body,button,input{font-family:Manrope,Arial,sans-serif}
+header,main{width:min(92%,1320px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+header img{display:block;width:154px}
+header span{font-size:14px;font-weight:700;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,3.65vw,56px);line-height:1.06;letter-spacing:-.058em}
+h1 span{color:var(--orange)}
+.intro{padding:clamp(20px,3.6vh,40px) 0 26px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.intro p{color:var(--muted);max-width:47ch;font-size:16px;text-wrap:pretty}
+section{border-radius:22px;overflow:hidden;display:grid;background:var(--ink)}
+.stage{min-width:0;isolation:isolate;position:relative;min-height:clamp(485px,60vh,648px);background:#d8e3de}
+#cell{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;z-index:-1}
+#cell:active{cursor:grabbing}
+button{border:none;cursor:pointer;color:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;transition:background .15s}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #e14c16;outline-offset:2px}
+#cell:focus-visible{outline-offset:-4px}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.status,.hint,.tools{position:absolute;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700}
+.status{left:22px;top:22px;max-width:calc(100% - 138px)}
+.status:before{content:'';width:9px;height:9px;border-radius:50%;background:#1b8969;box-shadow:0 0 0 4px #268f6c1d}
+.status[data-state="busy"]:before{background:#f66532;box-shadow:0 0 0 4px #f665321c}
+.tools{top:14px;right:14px;gap:0;background:#ffffffb5;border:1px solid #163e3615;border-radius:12px;overflow:hidden}
+.tools button{min-width:41px;background:none}
+.tools button:hover{background:#fff}
+.tools button:focus-visible{outline-offset:-4px}
+.hint{left:20px;bottom:20px;color:#405d5a;font-weight:400;pointer-events:none}
+.progress{position:absolute;bottom:0;left:0;height:4px;background:var(--orange);width:100%;transform:scaleX(0);transform-origin:0 50%}
+aside{padding:clamp(20px,2.3vw,34px);color:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:17px}
+.camlabel,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font-size:21px;letter-spacing:-.7px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:22px 0 26px;flex-wrap:wrap}
+.part,.actions,.options{display:flex;align-items:center;gap:12px}
+.part{gap:18px;font-weight:700;font-size:15px}
+.options{gap:3px;background:#e6e9df;border-radius:15px;padding:5px}
+.options button{background:none;color:#355450;padding:0 17px;border-radius:11px}
+.options button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #092f3119}
+.options button:not(:disabled):hover{background:#ffffffa6}
+.options button[aria-pressed=true] svg{color:#d6491d}
+.options button:disabled:not([aria-pressed=true]){opacity:.55}
+.actions button{border-radius:14px;min-height:52px}
+#run{background:var(--orange);min-width:164px;gap:12px;font-size:16px;padding:0 23px}
+#run:hover{background:#ff8056}
+#reset{background:none;border:1px solid #9cafaa;width:52px}
+#reset:hover{background:#e5ebe2}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:13px;align-items:start}
+summary{cursor:pointer;font-weight:700}
+details p{max-width:70ch;padding:10px 0}
+#error{padding:1em;color:#792711}
+@media(max-width:990px){.intro{display:block}.intro p{margin-top:10px;max-width:none}.part{gap:10px}.options button{padding:0 10px}aside{padding:18px}.bar{gap:10px}.hint{font-size:0;left:12px}.status{left:14px;font-size:12px}.tools{top:9px;right:9px}.stage{min-height:430px}}
+@media(max-width:850px){
+.part,.actions{width:100%}.options,.options button,#run{flex:1}.hint{font-size:12px;bottom:13px}
+.bar{margin:14px 0 20px}.intro{padding:16px 0}.intro p{font-size:14px}.tools button{min-width:36px;min-height:36px}
+}
+@media(max-width:565px){
+header{padding:13px 0}header img{width:121px}h1{font-size:32px}.intro p{margin-top:8px}.status{font-size:11px;top:17px}
+.part>span,.hint{display:none}.options button{padding:0 4px;gap:5px}.actions button{min-height:46px}
+footer{display:block}details{margin-top:8px}
+}
+[hidden]{display:none!important}
+header{justify-content:flex-start;gap:clamp(8px,2vw,26px)}
+header span{margin-left:auto}
+nav{display:flex;align-items:center;border-left:1px solid var(--line);padding-left:24px;gap:4px}
+nav button{background:none;padding:0 18px;color:#456561;border-radius:30px}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+nav button:hover:not([aria-pressed=true]){background:#e2e9df}
+section{grid-template-columns:minmax(0,1fr) clamp(352px,31%,410px)}
+aside{gap:16px;padding:clamp(20px,2.2vw,32px)}
+#capture{color:var(--mint);font-weight:700}
+.feeds{display:flex;gap:12px}
+figure{margin:0;width:100%}
+figure canvas{display:block;width:auto;height:clamp(166px,23vh,238px);max-width:100%;object-fit:contain;margin:auto}
+figure canvas{border-radius:8px;background:#f8f8f8}figure.idle canvas{background:#133e3f}
+td:nth-child(2){font-size:14px;color:#c7ded6;font-weight:400}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #37605c;text-align:right;padding:9px 0 9px 8px}
+th:first-child{text-align:left;padding-left:0}
+thead th,th small{color:#b0cdc5;font-size:12px;font-weight:400}
+th small{display:block}
+td{font-size:17px;font-weight:700}
+td.warn{color:#ff9e7b}
+#result{padding:10px 12px;background:var(--mint);color:var(--ink);border-radius:11px;text-align:center;font-weight:700;font-size:15px}
+#result.warn{background:#ffac8c}
+#result.waiting{color:var(--mint);background:#1e4647}
+#dogpanel button{width:100%;background:#1b4947;color:var(--paper);border-radius:12px;padding:17px 21px;gap:16px;justify-content:flex-start;font-size:17px}
+#dogpanel button svg{color:var(--mint);width:24px;height:24px}
+#dogpanel button:hover,#dogpanel button.active{background:var(--mint);color:var(--ink)}
+#dogpanel button:hover svg,#dogpanel button.active svg{color:var(--ink)}
+#dogpanel p{font-size:14px;color:#bed9d1}
+#dogpanel h2{font-size:27px;letter-spacing:-1px}
+body.puppy section{margin-bottom:26px}
+body.puppy #cell{cursor:pointer}
+body.puppy #cell:active{cursor:grabbing}
+@media(max-width:1080px){header span{max-width:360px;text-align:right;font-size:13px}.stage{min-height:420px}}
+@media(max-width:930px){header span{display:none}nav{margin-left:auto;border:0;padding:0}}
+@media(max-width:850px){
+section{grid-template-columns:100%}
+.stage{min-height:0;height:clamp(285px,65vw,480px)}
+#gauge{display:grid;grid-template-columns:36% 1fr;gap:10px 20px;align-items:center;padding:18px}
+#dogpanel{display:flex;flex-flow:row wrap;justify-content:start;gap:10px}
+#dogpanel h2{width:100%;font-size:20px}
+#dogpanel button{width:auto;flex:1;white-space:nowrap;justify-content:center;padding:12px 8px;gap:8px;font-size:14px}
+#dogpanel p{width:100%}
+#dogpanel button svg{width:18px;height:18px}
+.camlabel{grid-column:1;grid-row:1}.feeds{grid-column:1;grid-row:2}
+table{grid-column:2;grid-row:1/3}#result{grid-column:1/-1}
+.status{max-width:calc(100% - 138px)}
+}
+@media(max-width:565px){
+header{gap:5px}nav button{font-size:12px;min-height:38px;padding:0 11px}
+#gauge{grid-template-columns:33% 1fr;padding:12px;gap:10px}
+.camlabel{display:none}.feeds{grid-row:1}figure canvas{height:auto;width:100%}td:nth-child(2){font-size:10px}th,td{padding:7px 0 7px 3px;font-size:11px}th small,thead th{font-size:10px}
+table{grid-row:1}#result{font-size:13px;padding:7px}#dogpanel button{padding:9px 5px;font-size:12px;gap:4px}#dogpanel{gap:6px;padding:13px}
+#dogpanel p{display:none}#dogpanel h2{font-size:16px}
+.options button{font-size:13px}
+}
+
+@media(max-width:370px){header img{width:105px}nav button{padding:0 7px}#dogpanel button svg{display:none}.options button{font-size:12px}#gauge{grid-template-columns:28% 1fr}}
+
+#compare{display:block;width:100%;background:#174744;color:var(--paper);margin-top:9px;border:1px solid #63978b;border-radius:10px;min-height:38px}
+#compare:disabled{opacity:.6}
+#compare:not(:disabled):hover,#compare[aria-pressed=true]{color:var(--ink);background:var(--mint)}
+body.embed{background:var(--ink);color:var(--paper)}
+.embed header,.embed .intro,.embed footer>span{display:none}
+.embed main{width:100%}
+.embed section{border:1px solid #4b7570}
+.embed .stage{color:var(--ink);min-height:0;height:100%}
+.embed #reset,.embed footer{color:var(--mint)}
+.embed footer{border-color:#4b7570;padding:13px 0 0}
+.embed #reset:hover{color:var(--ink)}
+.embed #run{color:var(--ink)}
+.embed .options button[aria-pressed=true]{color:var(--ink)}
+.embed #error{color:#ffb195}
+.embed #cell{touch-action:pan-y}
+@media(min-width:851px){.embed figure canvas{height:204px}.embed aside{padding:24px;gap:12px}}
+@media(max-width:850px){.embed .stage{height:clamp(260px,58vw,440px)}.feeds{display:block}#compare{font-size:13px}}
+@media(max-width:565px){#compare{font-size:11px;padding:3px;line-height:1.25}.embed #run{font-size:14px;padding:0 9px}.embed #gauge{padding:12px 8px}.embed td{white-space:nowrap}}
+
+#selector{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+#selector span{font-size:15px;font-weight:700;margin-right:6px}
+#selector button{background:transparent;border:1px solid #849d96;color:inherit;border-radius:12px;min-height:48px;padding:5px 17px}
+#selector svg{stroke:none;fill:currentColor;height:25px;width:24px}
+#selector button[aria-pressed=true],#selector button:enabled:hover{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+#selector button[aria-pressed=true] svg{fill:#134b46}
+#selector button:disabled:not([aria-pressed=true]){opacity:.6}
+@media(max-width:760px){
+  #selector{gap:6px}#selector span{display:none}#selector button{flex:1;padding:7px 3px;font-size:13px;line-height:1.23}
+}
+@media(max-width:565px){
+  #selector button{flex-direction:column;font-size:12px;gap:4px;text-wrap:balance}
+  #selector svg{height:21px}
+  .embed table thead th:last-child{font-size:0}
+  .embed table thead th:last-child::after{content:"Read (mm)";font-size:10px}
+}
+
+#cover{position:absolute;bottom:18px;right:18px;padding:9px 16px;min-height:42px;border-radius:32px;background:#fffdf6;color:var(--ink);border:1px solid #98afa6}
+#cover.closed{left:50%;transform:translateX(-50%);right:auto;background:var(--orange);border:0;white-space:nowrap;padding:11px 26px;font-size:16px}
+#cover:hover{background:var(--mint)}
+#cover:disabled{opacity:.65}
+.concept{font-size:14px;font-weight:700;margin:0 0 13px;color:var(--muted)}
+.embed .concept{color:var(--mint)}
+@media(max-width:565px){#cover{bottom:7px;right:8px;font-size:12px;min-height:36px}#cover.closed{font-size:14px;padding:9px 16px}.concept{font-size:12px}}
+
+figure{position:relative}
+#standby{position:absolute;inset:0 0 47px;display:flex;align-items:center;justify-content:center;gap:9px;flex-direction:column;font-size:13px;color:var(--mint)}
+#standby svg{height:42px;width:42px;stroke-width:2}
+@media(max-width:565px){#standby{font-size:10px;line-height:1.2;text-align:center}#standby svg{height:26px;width:26px}}
+</style>
+</head>
+<body>
+<script>if(new URLSearchParams(location.search).has("embed"))document.body.classList.add("embed")</script>
+<header><img src="data:image/svg+xml;base64,@@LOGO@@" alt="Nirmit AI"><nav aria-label="Choose a demo"><button id="met" aria-pressed="true">Metrology</button><button id="pet" aria-pressed="false">Doggu</button></nav><span>Autonomous Systems · Robotics · Machine Vision</span></header>
+<main>
+<div class="intro" id="mIntro"><h1>Optical metrology<span>.</span></h1><p>Choose a part to load by hand. One camera with a telecentric lens measures its silhouette against a white backlight.</p></div>
+<div class="intro" id="dIntro" hidden><h1>Meet Doggu<span>.</span></h1><p>Our virtual home assistant follows your pointer. Click Doggu for a happy wag, or ask for a trick.</p></div>
+<p class="concept" id="concept">Illustrative concept · Simulated equipment and readings</p>
+<div id="error" hidden></div>
+<div id="selector" role="group" aria-label="Change part">
+<span>Change part</span>
+<button data-part="0" aria-pressed="true"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M11 1h8v9h2v3h-1v2h1v4h3v12H6V19h3v-4h1v-2H9v-3h2Z"/></svg>Stepped shaft</button>
+<button data-part="1" aria-pressed="false"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M7 7h16v13h5v6H2v-6h5Z"/></svg>Flanged bushing</button>
+<button data-part="2" aria-pressed="false"><svg viewBox="0 0 30 32" aria-hidden="true"><path d="M13 1h4l4 13v17H9V14Z"/></svg>Tapered pin</button>
+</div>
+<section aria-label="Nirmit AI interactive lab">
+<div class="stage">
+<canvas id="cell" tabindex="0" aria-label="3D scene. Drag or use the arrow keys to rotate. Press Home to restore the view."></canvas>
+<div class="status" id="status" role="status">Ready</div>
+<div class="tools">
+<button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="home" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="3.7"/></svg></button>
+</div>
+<button id="cover" type="button">Open enclosure</button>
+<div class="hint"><svg viewBox="0 0 24 24"><path d="M5 8c-6 3-3 9 7 9 7 0 10-2 10-5 0-2-2-4-5-4M7 14l-3 3 3 3"/><ellipse cx="12" cy="12" rx="4" ry="10"/></svg>Drag to rotate</div>
+<div class="progress" id="progress"></div>
+</div>
+
+<aside id="gauge">
+<div class="camlabel"><h2>Backlit profile</h2><small id="capture">Measured</small></div>
+<div class="feeds">
+<figure><div id="standby" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 21V6h15M43 6h15v15M6 43v15h15m22 0h15V43"/><circle cx="32" cy="32" r="14"/><path d="M25 32h14M32 25v14"/></svg>Awaiting capture</div><canvas id="a" width="1024" height="928" aria-label="Simulated silhouette of the part"></canvas><button type="button" id="compare" aria-pressed="false">Compare profile</button></figure>
+</div>
+<table aria-label="Measurements in millimetres">
+<thead><tr><th>Dimension</th><th>Target (mm)</th><th>Reading (mm)</th></tr></thead>
+<tbody>
+<tr><th id="diameterName">Base Ø</th><td id="diameterTarget">16.00 ± 0.05</td><td id="aD">—</td></tr>
+<tr><th>Height</th><td id="heightTarget">30.00 ± 0.08</td><td id="aH">—</td></tr>
+</tbody></table>
+<div id="result" role="status">Waiting for measurement</div>
+</aside>
+<aside id="dogpanel" hidden>
+<h2>Try a trick</h2>
+<button data-trick="1"><svg viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 6 0 12 7c6-7 14-1 8 6Z"/></svg>Give a pat</button>
+<button data-trick="2"><svg viewBox="0 0 24 24"><path d="M5 16c0-4 4-7 7-7s7 3 7 7-4 4-7 3-7 1-7-3Z"/><circle cx="4" cy="9" r="1.6"/><circle cx="9" cy="5" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="20" cy="9" r="1.6"/></svg>Shake paws</button>
+<button data-trick="3"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 16 0v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6ZM8 13v1m8-1v1m-5 3h2M4 11Q0 12 2 5l5 1m13 5q4 1 2-6l-5 1"/></svg>Take a bow</button>
+<p>Drag to see Doggu from any angle. Press the frame icon to return to the front.</p>
+</aside>
+</section>
+<div class="bar" id="parts">
+<div class="part"><span>Sample</span><div class="options" role="group" aria-label="Choose a sample">
+<button data-type="0" aria-pressed="true">Standard</button>
+<button data-type="1" aria-pressed="false">Oversized</button>
+<button data-type="2" aria-pressed="false">Short</button>
+</div></div>
+<div class="actions">
+<button id="reset" title="Restore standard part and view" aria-label="Restore standard part and view"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 6M4 4v7h7"/></svg></button>
+<button id="run"><svg viewBox="0 0 24 24"><path id="runicon" fill="currentColor" d="M6 4l14 8-14 8z"/></svg><span id="runname">Replay placement</span></button>
+</div>
+</div>
+<footer><span>Nirmit AI Lab · Interactive simulation</span>
+<details id="about"><summary>How are the dimensions measured?</summary>
+<p>The telecentric camera looks at the white backlight along a fixed horizontal axis. Compare profile shows the same part from that direction. The grey area below the seating plane marks the support. A side view cannot reveal an axial bore inside the bushing.</p>
+<p>The simulated image uses 24 pixels per millimetre. The gauge estimates where each edge crosses a pixel and averages 28 scans for each dimension. It measures the outside diameter across a straight section and height from the seating plane to the top.</p>
+<p>The values illustrate an ideal projection. Displaying hundredths of a millimetre does not establish real measurement accuracy. A physical gauge needs calibration and an uncertainty assessment. One side view cannot verify roundness.</p></details></footer>
+</main>
+<script>
+@@JS@@
+</script>
+</body>
+</html>
