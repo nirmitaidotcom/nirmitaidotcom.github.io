@@ -21,9 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://nirmitai.com/interactive-lab/doggu.png">
   <link rel="preload" href="assets/brand/manrope-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=6">
-  <script defer src="assets/routes.js?v=3"></script>
-  <script defer src="assets/site.js?v=4"></script>
+  <link rel="stylesheet" href="assets/site.css?v=7">
+  <script defer src="navigation/home.js?v=1"></script>
+  <script defer src="assets/site.js?v=5"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Nirmit AI","url":"https://nirmitai.com/","logo":"https://nirmitai.com/assets/brand/app-512.png","foundingDate":"2025","sameAs":["https://github.com/nirmitaidotcom"],"slogan":"Autonomous Systems · Robotics · Machine Vision","founder":[{"@type":"Person","name":"Ayush Khare"},{"@type":"Person","name":"Sumit Yadav"},{"@type":"Person","name":"Nripendra K. Gangwar"}]}
   </script>
@@ -89,7 +89,7 @@
             </svg>
             <h3>Autonomous Systems</h3>
             <p>We design control logic that helps a machine choose a route, respond to a blocked path and stop when it needs an operator.</p>
-            <a class="text-link" href="#demo">Try route planning <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="text-link" href="#demo">Navigate with Doggu <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
             <details><summary>Discuss a project</summary>
               <p>Describe the task, the decisions the system can make and when a person should take over.</p>
               <a href="mailto:sumit@nirmitai.com?subject=Autonomous%20systems%20project">Discuss autonomous systems ↗</a>
@@ -147,71 +147,46 @@
           </div>
           <iframe id="gauge-demo" src="interactive-lab/index.html?embed=1" title="Interactive optical metrology simulation" loading="lazy" height="710"></iframe>
         </article>
-        <div class="split">
-        <div id="demo" hidden>
-          <h3>Guide the robot</h3>
-          <span class="concept-note">Route planning simulation</span>
-          <p>Pick a stop on the board or below. Block the top lane to see the robot take a detour.</p>
-          <svg class="board" viewBox="0 0 440 320" role="img" aria-label="A circuit board with a robot, four stops and a chip blocking the centre.">
-            <defs>
-              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.1" fill="#629789"/></pattern>
-              <g id="circuit" stroke="#5c9787" stroke-width="1.7" fill="none">
-                <path d="M0 98h89l36 36h80M0 110h83l36 36h86M0 122h78l36 36h91M0 134h70l36 36h99M0 146h65l36 36h104M118 0v53l74 74M131 0v49l78 78M144 0v45l82 82M157 0v41l82 82M170 0v37l86 86"/>
-              </g>
-              <g id="stop"><circle r="16" fill="#092f31" stroke="#b7ebd4" stroke-width="2"/><circle r="6" fill="#ff8257"/></g>
-            </defs>
-            <rect width="440" height="320" rx="20" fill="#154743"/>
-            <rect width="440" height="320" rx="20" fill="url(#dots)"/>
-            <use href="#circuit"/><use href="#circuit" transform="translate(440 0) scale(-1 1)"/>
-            <use href="#circuit" transform="rotate(180 220 160)"/><use href="#circuit" transform="translate(0 320) scale(1 -1)"/>
-            <rect x="141" y="110" width="158" height="100" rx="12" stroke="#86b2a4" stroke-width="3" fill="#092f31"/>
-            <image href="assets/favicon.svg" x="182" y="122" width="76" height="76"/>
-            <rect x="52" y="44" width="336" height="232" rx="8" fill="none" stroke="#add9cb" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="4 7"/>
-            <polyline id="planned" fill="none" stroke="#ffb58f" stroke-dasharray="4 9" stroke-linecap="round" stroke-width="4"/>
-            <polyline id="path" fill="none" stroke="#ff8756" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
-            <g id="barrier" visibility="hidden" transform="translate(241 44)">
-              <rect x="-10" y="-31" width="20" height="62" rx="6" fill="#ff693a" stroke="#092f31" stroke-width="3"/>
-              <path d="M-9-10 9-22M-9 6 9-6M-9 22 9 10" stroke="#092f31" stroke-width="6"/>
-            </g>
-            <use href="#stop" x="52" y="276"/><use href="#stop" x="52" y="44"/><use href="#stop" x="388" y="44"/><use href="#stop" x="388" y="276"/>
-            <g font-size="20" fill="#f8f5eb" font-weight="700" stroke="#154743" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
-              <text x="102" y="100">Desk</text>
-              <text x="102" y="231">Base</text>
-              <text x="338" y="100" text-anchor="end">Shelf</text>
-              <text x="338" y="231" text-anchor="end">Charger</text>
-            </g>
-            <g id="rover" transform="translate(52 276)">
-              <circle class="arrival" r="28" fill="none" stroke="#b7ebd4" stroke-width="3"/>
-              <rect x="-27" y="-10" width="54" height="20" rx="8" fill="#ff693a"/>
-              <rect x="-22" y="-18" width="44" height="36" rx="13" fill="#f8f5eb"/>
-              <rect x="-18" y="-14" width="36" height="25" rx="10" fill="#092f31"/>
-              <path d="M-7-6v8M7-6v8" stroke="#97ffdf" stroke-width="5" stroke-linecap="round"/>
-            </g>
-            <!-- Large touch areas duplicate the keyboard-accessible buttons below. -->
-            <g class="targets" fill="transparent" aria-hidden="true">
-              <rect x="0" y="0" width="169" height="112" data-target="12"/>
-              <rect x="270" y="0" width="170" height="112" data-target="20"/>
-              <rect x="258" y="208" width="182" height="112" data-target="108"/>
-              <rect x="0" y="208" width="169" height="112" data-target="100"/>
-            </g>
-          </svg>
-          <div class="stops" role="group" aria-label="Robot destination">
-            <button type="button" data-stop="12">Desk</button>
-            <button type="button" data-stop="20">Shelf</button>
-            <button type="button" data-stop="108">Charger</button>
-            <button type="button" data-stop="100" aria-pressed="true">Base</button>
+        <article id="demo" aria-labelledby="home-title">
+          <div class="home-intro">
+            <h3 id="home-title">Doggu at home</h3>
+            <span>Autonomous navigation · Concept simulation</span>
           </div>
-          <label class="block-lane"><input type="checkbox" id="block"><span aria-hidden="true"></span>Block top lane</label>
-          <div id="travel" role="status">At base · Choose a stop</div>
-        </div>
+          <div class="apartment">
+            <div class="room">
+              <canvas id="apartment" width="1200" height="840" role="img" aria-label="Doggu in a furnished home with a kitchen, sofa, desk and charging dock. Choose a destination using the controls."></canvas>
+            </div>
+            <div class="remote">
+              <div class="trip">
+                <strong id="travel" role="status">Preparing Doggu’s home…</strong>
+                <span id="journey"></span>
+              </div>
+              <p>Choose a destination or tap the floor. Add a parcel along the way to see Doggu replan.</p>
+              <fieldset disabled id="directions">
+                <legend class="sr">Choose a destination</legend>
+                <div class="stops">
+                  <button data-room="0" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14v8q0 3-3 3H8q-3 0-3-3zM2 11h3m14 0h3M4 6h16m-10 0V4h4v2"/></svg>Kitchen</button>
+                  <button data-room="1" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10V7q0-3 3-3h8q3 0 3 3v3M7 14h10v-2a2.5 2.5 0 0 1 5 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2.5 2.5 0 0 1 5 0zM5 18v2m14-2v2"/></svg>Sofa</button>
+                  <button data-room="2" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="11" rx="2"/><path d="M12 14v3m-10 0h20M4 17v4m16-4v4"/></svg>Desk</button>
+                  <button data-room="3" type="button" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5m8-5v5M5 8h14v2a7 7 0 1 1-14 0zM12 17v4"/></svg>Dock</button>
+                </div>
+                <button id="parcel" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span>Add parcel</span></button>
+                <div class="camera-tools">
+                  <button id="follow" type="button" aria-pressed="false">Follow Doggu</button>
+                  <button id="pause-trip" type="button" disabled>Pause</button>
+                  <button id="reset-trip" type="button">Reset</button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </article>
         <div class="research">
           <div class="eyebrow">Research concepts</div>
-          <h3>Home robotics</h3>
-          <p>How could a home assistant respond to a request and move around a room? Doggu is our interactive concept for exploring those interactions.</p>
-          <h3>Autonomous trading agent</h3>
-          <p>We’re exploring how software could interpret market data, assess risk and follow a strategy in a simulated market.</p>
+          <div><h3>Home robotics</h3>
+          <p>How could a home assistant respond to a request and move around a room? Doggu is our interactive concept for exploring those interactions.</p></div>
+          <div><h3>Autonomous trading agent</h3>
+          <p>We’re exploring how software could interpret market data, assess risk and follow a strategy in a simulated market.</p></div>
           <a class="text-link" href="mailto:nripendra@nirmitai.com?subject=Lab%20collaboration">Discuss research <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
         </div>
       </div>
     </section>

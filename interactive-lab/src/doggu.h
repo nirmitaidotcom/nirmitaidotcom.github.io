@@ -16,12 +16,13 @@ void shell(V center,V u,V v,V w,U col,float squareness=0,int n=24){
     }
   }
 }
-void dogScene(){
+void dogScene(float cycle=0,float stride=0,float alert=0,float greeting=0){
   count=0;
   const U cream=0xfff7e7,rubber=0x153235,visor=0x092024,led=0x9dffef;
   float t=age,excite=smooth(t/.23f)*smooth((2.6f-t)/.53f);
   float wave=trick==2?excite:0,bow=trick==3?excite:0,pet=trick==1?excite:0;
   float bounce=pet*.06f*sin_(t*10);
+  bounce+=.038f*stride*sin_(cycle*2*tau);
   float pitch=bow*.33f;
   V trunk{0,1.03f-.22f*bow+bounce,-.03f};
   V axis={0,-sin_(pitch),cos_(pitch)},vertical=cross(axis,X);
@@ -31,6 +32,15 @@ void dogScene(){
       float shake=(i==1&&j==1)?wave:0;
       V hip=trunk+X*(i*.431f)+axis*(j*.58f)-vertical*.027f;
       V foot={i*(.492f+.14f*shake),.154f+shake*(.875f+.104f*sin_(t*12)),j*.65f+shake*.846f+bow*(j==1?.434f:0)};
+      // Diagonal pairs share a stance. Each planted foot tracks the floor
+      // for half the stride, then lifts and swings forward for the next step.
+      if(stride>0){
+        float phase=cycle+(i==j?.5f:0);
+        phase-=floorf_(phase);
+        float swing=clamp(phase*2-1);
+        foot.z+=stride*.80f*(.5f-min(1,2*phase)+smooth(swing));
+        foot.y+=stride*.204f*sin_(pi*swing);
+      }
       V knee=mix(hip,foot,.47f)+Z*(j==1?-.166f:.175f)+Y*(shake*.096f);
       rod(hip,knee,.185f,rubber);rod(knee,foot,.139f,alloy);
       shell(hip,X*.262f,Y*.276f,Z*.276f,cream,.08f);
@@ -47,7 +57,7 @@ void dogScene(){
       }
     }
   }
-  float wag=-.29f+excite*.96f*sin_(t*14);
+  float wag=-.29f+.69f*greeting+stride*.46f*sin_(cycle*tau)+excite*.96f*sin_(t*14);
   V tail=trunk-axis*.79f;
   for(int j=0;j<8;j++){
     float a=.28f+j*.243f;
@@ -64,9 +74,9 @@ void dogScene(){
   drum(bell,bell+Z*.088f,.128f,alloy,.012f);
   rod(bell+Z*.088f,bell+Z*.1f,.084f,ink);
   rod(bell+Z*.1f,bell+Z*.11f,.041f,fire);
-  float roll=.089f+pet*.223f*sin_(t*4.4f)+wave*.138f-bow*.182f;
+  float roll=.089f+stride*.038f*sin_(cycle*tau)+pet*.223f*sin_(t*4.4f)+wave*.138f-bow*.182f;
   float yaw=.112f+lookX*.26f+pet*.134f*sin_(t*5.2f);
-  float nod=.052f+lookY*.14f+bow*.19f+pet*.07f*cos_(t*10);
+  float nod=.052f+alert*.46f+lookY*.14f+bow*.19f+pet*.07f*cos_(t*10);
   V front={sin_(yaw)*cos_(nod),sin_(nod),cos_(yaw)*cos_(nod)},side=unit(cross(Y,front));
   V u=side*cos_(roll)+cross(front,side)*sin_(roll),v=cross(front,u);
   V head=neck+Y*(.92f-.193f*bow)+Z*(.106f+.357f*bow)+X*(lookX*.06f);
