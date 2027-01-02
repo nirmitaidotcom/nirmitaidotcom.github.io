@@ -29,7 +29,7 @@
   const depth = new Uint8Array(sim.memory.buffer,sim.surfaces(),1200*840);
   for (let i=0;i<depth.length;i++) depth[i]=pixels[i*4];
 
-  let paused=false, close=false, visible=false, last=0, pending=0;
+  let paused=false, close=false, last=0, pending=0;
   let destination=3, rerouted=false, message="";
   let scale=1, ox=0, oy=0;
   const names = ["the kitchen","the sofa","the desk","the dock","your spot"];
@@ -116,11 +116,11 @@
   }
 
   function schedule() {
-    if (!pending && visible && !document.hidden) pending=requestAnimationFrame(frame);
+    if (!pending && !document.hidden) pending=requestAnimationFrame(frame);
   }
   function frame(time) {
     pending=0;
-    if (!visible || document.hidden) return;
+    if (document.hidden) return;
     const active=moving();
     if (!paused) {
       if (reduced.matches) {
@@ -194,11 +194,6 @@
     setCamera(false);
     announce();
   });
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
-    last=0;
-    schedule();
-  }).observe(canvas);
   new ResizeObserver(()=>{
     const width=Math.min(1800,Math.max(600,Math.round(canvas.clientWidth*devicePixelRatio)));
     if (canvas.width!==width) {
@@ -209,6 +204,8 @@
   }).observe(canvas);
   document.addEventListener("visibilitychange",()=>{last=0;schedule();});
   sim.resetHome();
+  // Paint once even if the page opens directly at #demo during layout.
+  draw();
   el("directions").disabled=false;
   canvas.classList.add("ready");
   announce();
