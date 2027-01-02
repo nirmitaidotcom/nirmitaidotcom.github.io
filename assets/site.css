@@ -95,15 +95,19 @@ nav,.bottom {justify-content:space-between;padding-block:.88rem;gap:1rem}
 @keyframes arrival {from {opacity:1;transform:scale(.8)} to {opacity:0;transform:scale(1.55)}}
 .band {background:#e5eee5}
 .pair,.split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.1rem,2.5vw,2.5rem);align-items:start}
-.service {padding:clamp(1.6rem,3vw,3rem);background:#fffef8;border-radius:24px}
+.services-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.7vw,1.6rem)}
+.service {display:flex;flex-direction:column;padding:clamp(1.25rem,2.15vw,2.1rem);background:#fffef8;border-radius:24px}
 .sketch {width:5.75rem;margin-bottom:2rem;stroke:var(--ink);fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .service p,.lab p,footer p {margin-top:1rem;max-width:48ch;color:var(--muted)}
-.service details {margin-top:1.65rem;border-top:1px solid var(--line);padding-top:.9rem}
+.service h3 {font-size:clamp(1.32rem,1.94vw,1.75rem)}
+.service p {font-size:1.05rem;margin-bottom:1.1rem}
+.service .text-link {align-self:flex-start;margin-top:auto;color:#125c54}
+.service details {margin-top:.9rem;border-top:1px solid var(--line);padding-top:.9rem}
 summary {min-height:48px;font-size:1rem;font-weight:700;padding:.6rem 0;list-style:none;display:flex;gap:.8rem;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker {display:none}
 summary::after {content:"+";display:grid;place-items:center;width:2rem;height:2rem;flex:none;background:var(--mint);border-radius:50%;font-size:1.4rem;line-height:1}
 details[open] summary::after {content:"−"}
-details p {font-size:1rem}
+.service details p {font-size:1rem;margin-bottom:0}
 details a {font-size:1rem;display:inline-block;padding:.95rem 0;font-weight:700}
 .lab,footer {background:var(--ink);color:var(--paper)}
 .split {grid-template-rows:auto auto;align-content:center;row-gap:0;column-gap:clamp(2.5rem,6vw,7rem)}
@@ -164,7 +168,7 @@ footer h2 {margin-bottom:1rem}
   .wrap {width:89%}
   nav {padding-block:1rem}
   .links {gap:1.4rem}
-  .hero,.pair,.split {grid-template-columns:minmax(0,1fr)}
+  .hero,.pair,.split,.services-grid {grid-template-columns:minmax(0,1fr)}
   .hero {padding:2.7rem 0 2rem}
   h1 {font-size:clamp(3rem,13vw,5.5rem);margin:1rem 0 1.2rem}
   .intro {padding:0}
